@@ -6,6 +6,14 @@ import { ToggleStateMachine } from './toggle-state-machine';
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert';
 
+/** Capitalized names used in exported filenames (e.g. Song_Expert.rlrr). */
+export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
+  easy: 'Easy',
+  medium: 'Medium',
+  hard: 'Hard',
+  expert: 'Expert',
+};
+
 /**
  * Main MIDI to RLRR converter class.
  * Orchestrates the entire conversion process.

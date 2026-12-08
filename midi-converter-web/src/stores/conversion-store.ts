@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { RLRROutput, RecordingMetadata } from '../types/rlrr.types';
-import { MidiConverter } from '../core/midi-converter';
+import { MidiConverter, DIFFICULTY_LABELS } from '../core/midi-converter';
 import { FileHandler } from '../utils/file-handlers';
 import { resolveAudioFileNames } from '../utils/audio-file-names';
 import { useMidiStore } from './midi-store';
@@ -157,7 +157,7 @@ export const useConversionStore = create<ConversionStore>((set, get) => ({
 
     const songName = metadata.title || 'song';
     const difficulty = mappingState.difficulty;
-    const filename = `${songName}_${difficulty}.rlrr`;
+    const filename = `${songName}_${DIFFICULTY_LABELS[difficulty]}.rlrr`;
 
     FileHandler.downloadJSON(result, filename);
     console.log(`Downloaded ${filename}`);

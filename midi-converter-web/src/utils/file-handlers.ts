@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import type { RLRROutput } from '../types/rlrr.types';
 import { resolveAudioFileNames } from './audio-file-names';
+import { DIFFICULTY_LABELS, type Difficulty } from '../core/midi-converter';
 
 /**
  * File handling utilities for reading and packaging files.
@@ -48,7 +49,7 @@ export class FileHandler {
   static async createRLRRPackage(
     rlrrData: RLRROutput,
     songName: string,
-    difficulty: string,
+    difficulty: Difficulty,
     audioFiles: {
       songTracks: File[];
       drumTracks: File[];
@@ -65,7 +66,7 @@ export class FileHandler {
     }
 
     // Add RLRR JSON file
-    const rlrrFileName = `${songName}_${difficulty}.rlrr`;
+    const rlrrFileName = `${songName}_${DIFFICULTY_LABELS[difficulty]}.rlrr`;
     const rlrrContent = JSON.stringify(rlrrData, null, 2);
     songFolder.file(rlrrFileName, rlrrContent);
 
